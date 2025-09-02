@@ -1,0 +1,25 @@
+服务器挂梯子
+```
+on # 开启全局代理， off 关闭
+
+cd /mnt/public/zhuyjan/clash/
+./clash -d . # 开启梯子
+```
+
+运行gemma
+```
+bash /mnt/public/pciego/gxj/test_gemini/run_pipeline.sh # 批量运行
+```
+
+主要参数是
+```
+CSV_FILE="${1:-subset.csv}"  # 需要执行的数据列表 (即每一组视频切割的子文件夹名称)
+VIDEO_DIR="${2:-/mnt/public/share/data/MER2025/mer2025-dataset-process/video}" # 视频总文件夹路径
+PROMPT_FILE="${3:-/mnt/public/pciego/gxj/test_gemini/prompts/prompt.txt}" # 提示词路径
+OUTPUT_DIR="${4:-res_test}" # 保存路径
+MAX_PROCESS="${5:-3}" # 最大并行线程数量
+WAIT_TIME="${6:-30}" # 每组线程结束后的冷却时间
+```
+
+
+其中 `main.py` 是主程序， `gemma_api.py` 可以控制大模型版本
